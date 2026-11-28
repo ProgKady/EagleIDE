@@ -104,20 +104,27 @@ main,header,footer{position:relative;z-index:2;max-width:100%;overflow-x:clip}
 <div id="prog"></div><canvas id="bg"></canvas><canvas id="eagleCv" aria-hidden="true"></canvas><div id="cursor"></div>
 
 <header class="sticky top-0 z-50 nav">
- <div class="max-w-7xl mx-auto px-5 h-[68px] flex items-center justify-between">
-  <div class="flex items-center gap-4">
-   <a href="https://progkady.github.io/Kadysoft/" class="text-[12px] text-body hover:text-[#3b82f6] transition flex items-center gap-1.5" title="Back to Kadysoft"><i class="fa-solid fa-arrow-left"></i> Kadysoft</a>
-   <a href="#hero" class="flex items-center gap-3">
-    <img src="eagle.png" alt="Eagle" class="w-10 h-10 rounded-xl float" style="object-fit:cover;background:#1e1e1e;border:1px solid #3c3c3c">
-    <div class="leading-none"><div class="text-lg font-extrabold text-heading">Eagle <span class="grad">IDE</span></div><div class="text-[10px] text-body mt-0.5" data-i="by"></div></div>
+ <div class="max-w-7xl mx-auto px-3 md:px-5 h-[56px] md:h-[68px] flex items-center justify-between gap-2">
+  <div class="flex items-center gap-2 md:gap-3 min-w-0">
+   <a href="https://progkady.github.io/Kadysoft/" class="w-9 h-9 md:w-auto md:h-auto md:px-2 rounded-lg glass md:bg-transparent md:border-0 text-body hover:text-[#3b82f6] transition flex items-center justify-center gap-1.5 shrink-0 text-[12px]" title="Kadysoft"><i class="fa-solid fa-arrow-left"></i><span class="hidden md:inline">Kadysoft</span></a>
+   <a href="#hero" class="flex items-center gap-2 min-w-0">
+    <img src="eagle.png" alt="Eagle" class="w-8 h-8 md:w-10 md:h-10 rounded-lg md:rounded-xl float shrink-0" style="object-fit:cover;background:#0e1420;border:1px solid var(--bd)">
+    <div class="leading-none min-w-0">
+     <div class="text-[15px] md:text-lg font-extrabold text-heading">Eagle <span class="grad">IDE</span></div>
+     <div class="hidden md:block text-[10px] text-body mt-0.5" data-i="by"></div>
+    </div>
    </a>
   </div>
   <nav class="hidden lg:flex gap-6 text-[13px] text-body" id="nav"></nav>
-  <div class="flex items-center gap-2">
-   <button id="lang" class="w-9 h-9 rounded-lg glass text-body" title="Language"><i class="fa-solid fa-globe"></i></button>
-   <button id="theme" class="w-9 h-9 rounded-lg glass text-body" title="Theme"><i class="fa-solid fa-circle-half-stroke"></i></button>
-   <a href="https://github.com/ProgKady/EagleIDE/releases" target="_blank" rel="noopener" class="btn px-4 py-2 rounded-lg text-white text-[13px] font-bold" style="background:#3b82f6"><i class="fa-solid fa-download text-xs"></i> <span data-i="get"></span></a>
+  <div class="flex items-center gap-1 md:gap-2 shrink-0">
+   <button id="lang" class="w-9 h-9 rounded-lg glass text-body flex items-center justify-center" title="Language"><i class="fa-solid fa-globe text-sm"></i></button>
+   <button id="theme" class="w-9 h-9 rounded-lg glass text-body flex items-center justify-center" title="Theme"><i class="fa-solid fa-circle-half-stroke text-sm"></i></button>
+   <a href="https://github.com/ProgKady/EagleIDE/releases" target="_blank" rel="noopener" class="w-9 h-9 md:w-auto md:h-auto md:px-4 md:py-2 rounded-lg text-white text-[13px] font-bold flex items-center justify-center gap-1.5" style="background:#3b82f6" title="Download"><i class="fa-solid fa-download text-sm"></i><span class="hidden md:inline" data-i="get"></span></a>
+   <button id="menuBtn" class="lg:hidden w-9 h-9 rounded-lg glass text-body flex items-center justify-center" title="Menu" aria-label="Menu"><i class="fa-solid fa-bars text-sm"></i></button>
   </div>
+ </div>
+ <div id="mobileMenu" class="lg:hidden hidden border-t" style="border-color:var(--bd);background:var(--bg)">
+  <nav id="navMobile" class="max-w-7xl mx-auto px-4 py-3 flex flex-col gap-1 text-[14px] text-body"></nav>
  </div>
 </header>
 
@@ -291,7 +298,9 @@ function render(){
  document.documentElement.lang=L;document.documentElement.dir=L==='ar'?'rtl':'ltr';
  $$('[data-i]').forEach(e=>e.textContent=u[e.dataset.i]);
  const ids=['hero','editor','ai','visual','arduino','journey'];
+ const navLinks=u.nav.map((n,i)=>`<a href="#${ids[i]}" class="hover:text-[#3b82f6] transition py-2.5 px-1 lg:py-0 lg:px-0 block lg:inline border-b lg:border-0" style="border-color:var(--bd)">${n}</a>`).join('');
  $('#nav').innerHTML=u.nav.map((n,i)=>`<a href="#${ids[i]}" class="hover:text-[#3b82f6] transition">${n}</a>`).join('');
+ const nm=$('#navMobile'); if(nm){ nm.innerHTML=navLinks; nm.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{$('#mobileMenu').classList.add('hidden');})); }
  $('#stats').innerHTML=u.stats.map(s=>`<div class="glass px-3 sm:px-4 py-3 rounded-xl flex items-center gap-3 min-w-0 w-full sm:w-auto sm:min-w-[160px] tilt"><i class="fa-solid ${s[0]} text-xl shrink-0" style="color:${s[1]}"></i><div class="text-start min-w-0"><div class="text-sm font-bold text-heading">${s[2]?`<span data-count="${s[2]}">0</span> `:''}${s[3]}</div><div class="text-[11px] text-body">${s[4]}</div></div></div>`).join('');
  const langs=['Java','Python','C','C++','Rust','Kotlin','Go','PHP','SQL','JavaScript','TypeScript','React','Arduino','Three.js','Tailwind'];
  $('#marq').innerHTML=[...langs,...langs].map(l=>`<span class="glass px-3 py-1.5 rounded-lg text-heading">${l}</span>`).join('');
@@ -347,6 +356,8 @@ let tx=0;$('#lbI').addEventListener('touchstart',e=>tx=e.touches[0].clientX);$('
 
 $('#lang').onclick=()=>{L=L==='en'?'ar':'en';localStorage.setItem('eagle-lang',L);render()};
 $('#theme').onclick=()=>{const h=document.documentElement;h.classList.toggle('dark');h.classList.toggle('light')};
+const menuBtn=$('#menuBtn'), mobileMenu=$('#mobileMenu');
+if(menuBtn&&mobileMenu){menuBtn.onclick=()=>mobileMenu.classList.toggle('hidden');}
 render();
 </script>
 <script src="js/three.min.js"></script>
