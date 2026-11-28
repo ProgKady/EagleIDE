@@ -1,10 +1,12 @@
 <!DOCTYPE html>
 <html lang="en" class="dark scroll-smooth" dir="ltr">
+<script src="https://fast.wistia.com/player.js" async></script>
+<script src="https://fast.wistia.com/embed/l93zpomgen.js" async type="module"></script>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link rel="icon" href="eagle.png" type="image/png">
 <title>Eagle IDE</title>
+<link rel="icon" href="eagle.png" type="image/png">
 <script src="https://cdn.tailwindcss.com"></script>
 <script>tailwind.config={darkMode:'class',theme:{extend:{fontFamily:{sans:['Cairo','sans-serif'],mono:['JetBrains Mono','monospace']}}}}</script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
@@ -62,6 +64,13 @@ main,header,footer{position:relative;z-index:2}
 .btn{transition:transform .3s,box-shadow .3s}.btn:hover{transform:translateY(-3px) scale(1.03)}
 [dir=rtl] .fa-chevron-left,[dir=rtl] .fa-arrow-right{transform:scaleX(-1)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+
+.vin wistia-player {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
 </style>
 </head>
 <body class="antialiased">
@@ -72,7 +81,7 @@ main,header,footer{position:relative;z-index:2}
   <div class="flex items-center gap-4">
    <a href="../index.html" class="text-[12px] text-body hover:text-[#007acc] transition flex items-center gap-1.5" title="Back to Kadysoft"><i class="fa-solid fa-arrow-left"></i> Kadysoft</a>
    <a href="#hero" class="flex items-center gap-3">
-    <img src="eagle.png" alt="Eagle" class="w-10 h-10 rounded-xl float" style="object-fit:cover;background:#1e1e1e;border:1px solid #3c3c3c">
+    <img src="../assets/logo.png" alt="Eagle" class="w-10 h-10 rounded-xl float" style="object-fit:cover;background:#1e1e1e;border:1px solid #3c3c3c">
     <div class="leading-none"><div class="text-lg font-extrabold text-heading">Eagle <span class="grad">IDE</span></div><div class="text-[10px] text-body mt-0.5" data-i="by"></div></div>
    </a>
   </div>
@@ -158,7 +167,7 @@ main,header,footer{position:relative;z-index:2}
 
 <script>
 /* ====== ضع رابط الفيديو هنا (YouTube أو mp4) / PUT YOUR VIDEO LINK HERE ====== */
-const VIDEO_URL = "https://turbo.cr/embed/q6eejKfBZp4JD";
+const WISTIA_MEDIA_ID = "l93zpomgen";
 
 const MODS=[
  {id:'editor',c:'#007acc',ic:'fa-code',imgs:['5.png','6.png']},
@@ -200,7 +209,7 @@ p2:"Work the way that feels natural: place components on the canvas and generate
 s:"It started with a blinking LED. Then a motor that spun instantly, which felt wrong. We went back to the physics, back-EMF, inertia, heat, until the motor took its time to spin up just like the real one.",
 d:[["u","The motor reaches full speed instantly. Not realistic."],["a","We need MNA and back-EMF. Real motors have inertia."],["u","Now it spins up slowly and the oscilloscope shows the dip. Beautiful. ⚡"],["a","Paste any Arduino code and the circuit builds itself. Hardware without burning a single chip."]]}
 ],chT:"Behind the scenes"},
-ar:{ui:{by:"بواسطة كادي سوفت",get:"احصل على Eagle IDE",badge:"الإصدار (عمر) 2.1.0 — تكامل كامل بين الأجهزة والبرمجيات",h1:"بيئة التطوير من الجيل القادم مدعومة بـ",h2:"ذكاء اصطناعي ذاتي الإصلاح ومحاكاة فيزيائية",
+ar:{ui:{by:"بواسطة كادي سوفت",get:"احصل على Eagle IDE",badge:"الإصدار (عمر) 3.4.2 — تكامل كامل بين الأجهزة والبرمجيات",h1:"بيئة التطوير من الجيل القادم مدعومة بـ",h2:"ذكاء اصطناعي ذاتي الإصلاح ومحاكاة فيزيائية",
 desc:"Eagle IDE هو مساحة عمل موحدة كاملة مصممة للمطورين الجادين ومبتكري الأجهزة. يجمع بين محرر أكواد متعدد اللغات فائق السرعة، ومنظم مشاريع ذكاء اصطناعي مستقل، وباني مرئي احترافي للويب وثلاثي الأبعاد، ومحاكي أردوينو قائم على الفيزياء الحقيقية — كل ذلك داخل بيئة سطح مكتب نظيفة وعالية الأداء. توقف عن التنقل بين الأدوات. ابنِ أنظمة البرمجيات والأجهزة في تدفق واحد مركّز.",
 nav:["نظرة عامة","المحرر","وكيل الذكاء الاصطناعي","الباني المرئي","أردوينو","حكايتنا"],
 stats:[["fa-code","#569cd6",30,"+ لغة","جافا، بايثون، سي++، راست…"],["fa-cubes","#4ec9b0",0,"الباني المرئي","سحب وإفلات 2D/3D"],["fa-robot","#c586c0",0,"محرك Eagle AI","ذاتي الإصلاح ومتوازي"],["fa-microchip","#6a9955",60,"إطار/ث محاكي أردوينو","برمجة ومحاكاة الأجهزة"]],
@@ -238,24 +247,14 @@ let L=localStorage.getItem('eagle-lang')||'en',imgs=[],ix=0;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 
 /* video */
-/* Local Video Player */
-
+/* Wistia Video Player */
 function videoHTML() {
-    if (!VIDEO_URL) {
-        return `<div class="w-full h-full flex items-center justify-center">
-            <p class="text-white">No video available</p>
-        </div>`;
-    }
-
     return `
-        <iframe
-            src="${VIDEO_URL}"
-            title="Website Video"
-            style="width:100%;height:100%;border:0;display:block;"
-            allow="autoplay; fullscreen; picture-in-picture"
-            allowfullscreen
-            loading="lazy">
-        </iframe>
+        <wistia-player
+            media-id="${WISTIA_MEDIA_ID}"
+            aspect="1.7777777777777777"
+            style="display:block;width:100%;height:100%;">
+        </wistia-player>
     `;
 }
 
@@ -323,10 +322,10 @@ $('#lang').onclick=()=>{L=L==='en'?'ar':'en';localStorage.setItem('eagle-lang',L
 $('#theme').onclick=()=>{const h=document.documentElement;h.classList.toggle('dark');h.classList.toggle('light')};
 render();
 </script>
-<script src="js/three.min.js"></script>
-<script src="js/gltfloader.min.js"></script>
-<script src="js/model-eagle.js"></script>
-<script src="js/glbhero.js"></script>
+<script src="../js/three.min.js"></script>
+<script src="../js/gltfloader.min.js"></script>
+<script src="../js/model-eagle.js"></script>
+<script src="../js/glbhero.js"></script>
 <script>
 (function(){const a=document.getElementById("heroEagle"),cv=document.getElementById("eagleCv");if(!window.KadyGLB)return;
 window.KadyGLB(cv,{getBoundingClientRect:()=>a.getBoundingClientRect()},{key:"eagle",url:"../assets/models/bald-eagle.glb",size:7.2,yaw:-.45,tilt:.45,fit:1.35,
