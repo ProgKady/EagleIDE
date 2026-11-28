@@ -158,7 +158,7 @@ main,header,footer{position:relative;z-index:2}
 
 <script>
 /* ====== ضع رابط الفيديو هنا (YouTube أو mp4) / PUT YOUR VIDEO LINK HERE ====== */
-const VIDEO_URL = "";
+const VIDEO_URL = "https://turbo.cr/embed/q6eejKfBZp4JD";
 
 const MODS=[
  {id:'editor',c:'#007acc',ic:'fa-code',imgs:['5.png','6.png']},
@@ -200,7 +200,7 @@ p2:"Work the way that feels natural: place components on the canvas and generate
 s:"It started with a blinking LED. Then a motor that spun instantly, which felt wrong. We went back to the physics, back-EMF, inertia, heat, until the motor took its time to spin up just like the real one.",
 d:[["u","The motor reaches full speed instantly. Not realistic."],["a","We need MNA and back-EMF. Real motors have inertia."],["u","Now it spins up slowly and the oscilloscope shows the dip. Beautiful. ⚡"],["a","Paste any Arduino code and the circuit builds itself. Hardware without burning a single chip."]]}
 ],chT:"Behind the scenes"},
-ar:{ui:{by:"بواسطة Kadysoft",get:"احصل على Eagle IDE",badge:"الإصدار (عمر) 3.4.2 — تكامل كامل بين الأجهزة والبرمجيات",h1:"بيئة التطوير من الجيل القادم مدعومة بـ",h2:"ذكاء اصطناعي ذاتي الإصلاح ومحاكاة فيزيائية",
+ar:{ui:{by:"بواسطة كادي سوفت",get:"احصل على Eagle IDE",badge:"الإصدار (عمر) 2.1.0 — تكامل كامل بين الأجهزة والبرمجيات",h1:"بيئة التطوير من الجيل القادم مدعومة بـ",h2:"ذكاء اصطناعي ذاتي الإصلاح ومحاكاة فيزيائية",
 desc:"Eagle IDE هو مساحة عمل موحدة كاملة مصممة للمطورين الجادين ومبتكري الأجهزة. يجمع بين محرر أكواد متعدد اللغات فائق السرعة، ومنظم مشاريع ذكاء اصطناعي مستقل، وباني مرئي احترافي للويب وثلاثي الأبعاد، ومحاكي أردوينو قائم على الفيزياء الحقيقية — كل ذلك داخل بيئة سطح مكتب نظيفة وعالية الأداء. توقف عن التنقل بين الأدوات. ابنِ أنظمة البرمجيات والأجهزة في تدفق واحد مركّز.",
 nav:["نظرة عامة","المحرر","وكيل الذكاء الاصطناعي","الباني المرئي","أردوينو","حكايتنا"],
 stats:[["fa-code","#569cd6",30,"+ لغة","جافا، بايثون، سي++، راست…"],["fa-cubes","#4ec9b0",0,"الباني المرئي","سحب وإفلات 2D/3D"],["fa-robot","#c586c0",0,"محرك Eagle AI","ذاتي الإصلاح ومتوازي"],["fa-microchip","#6a9955",60,"إطار/ث محاكي أردوينو","برمجة ومحاكاة الأجهزة"]],
@@ -238,12 +238,27 @@ let L=localStorage.getItem('eagle-lang')||'en',imgs=[],ix=0;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 
 /* video */
-function videoHTML(){
- if(!VIDEO_URL)return `<div class="w-full h-full flex flex-col items-center justify-center text-center p-6" style="background:radial-gradient(circle at 30% 20%,#0a3a5c,#111)"><div class="w-20 h-20 rounded-full flex items-center justify-center mb-4 float" style="background:#007acc"><i class="fa-solid fa-play text-white text-2xl"></i></div><p class="text-white/80 text-sm font-mono">${T[L].ui.novid}</p></div>`;
- const m=VIDEO_URL.match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/);
- if(m)return `<iframe src="https://www.youtube.com/embed/${m[1]}?autoplay=1&mute=1&loop=1&playlist=${m[1]}&rel=0&playsinline=1" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
- return `<video src="${VIDEO_URL}" autoplay muted loop playsinline controls></video>`;
+/* Local Video Player */
+
+function videoHTML() {
+    if (!VIDEO_URL) {
+        return `<div class="w-full h-full flex items-center justify-center">
+            <p class="text-white">No video available</p>
+        </div>`;
+    }
+
+    return `
+        <iframe
+            src="${VIDEO_URL}"
+            title="Website Video"
+            style="width:100%;height:100%;border:0;display:block;"
+            allow="autoplay; fullscreen; picture-in-picture"
+            allowfullscreen
+            loading="lazy">
+        </iframe>
+    `;
 }
+
 
 function render(){
  const t=T[L],u=t.ui;
@@ -308,10 +323,10 @@ $('#lang').onclick=()=>{L=L==='en'?'ar':'en';localStorage.setItem('eagle-lang',L
 $('#theme').onclick=()=>{const h=document.documentElement;h.classList.toggle('dark');h.classList.toggle('light')};
 render();
 </script>
-<script src="js/three.min.js"></script>
-<script src="js/gltfloader.min.js"></script>
-<script src="js/model-eagle.js"></script>
-<script src="js/glbhero.js"></script>
+<script src="../js/three.min.js"></script>
+<script src="../js/gltfloader.min.js"></script>
+<script src="../js/model-eagle.js"></script>
+<script src="../js/glbhero.js"></script>
 <script>
 (function(){const a=document.getElementById("heroEagle"),cv=document.getElementById("eagleCv");if(!window.KadyGLB)return;
 window.KadyGLB(cv,{getBoundingClientRect:()=>a.getBoundingClientRect()},{key:"eagle",url:"../assets/models/bald-eagle.glb",size:7.2,yaw:-.45,tilt:.45,fit:1.35,
