@@ -81,7 +81,7 @@ main,header,footer{position:relative;z-index:2}
   <div class="flex items-center gap-4">
    <a href="../index.html" class="text-[12px] text-body hover:text-[#007acc] transition flex items-center gap-1.5" title="Back to Kadysoft"><i class="fa-solid fa-arrow-left"></i> Kadysoft</a>
    <a href="#hero" class="flex items-center gap-3">
-    <img src="../assets/logo.png" alt="Eagle" class="w-10 h-10 rounded-xl float" style="object-fit:cover;background:#1e1e1e;border:1px solid #3c3c3c">
+    <img src="eagle.png" alt="Eagle" class="w-10 h-10 rounded-xl float" style="object-fit:cover;background:#1e1e1e;border:1px solid #3c3c3c">
     <div class="leading-none"><div class="text-lg font-extrabold text-heading">Eagle <span class="grad">IDE</span></div><div class="text-[10px] text-body mt-0.5" data-i="by"></div></div>
    </a>
   </div>
@@ -322,10 +322,10 @@ $('#lang').onclick=()=>{L=L==='en'?'ar':'en';localStorage.setItem('eagle-lang',L
 $('#theme').onclick=()=>{const h=document.documentElement;h.classList.toggle('dark');h.classList.toggle('light')};
 render();
 </script>
-<script src="../js/three.min.js"></script>
-<script src="../js/gltfloader.min.js"></script>
-<script src="../js/model-eagle.js"></script>
-<script src="../js/glbhero.js"></script>
+<script src="js/three.min.js"></script>
+<script src="js/gltfloader.min.js"></script>
+<script src="js/model-eagle.js"></script>
+<script src="js/glbhero.js"></script>
 <script>
 (function(){const a=document.getElementById("heroEagle"),cv=document.getElementById("eagleCv");if(!window.KadyGLB)return;
 window.KadyGLB(cv,{getBoundingClientRect:()=>a.getBoundingClientRect()},{key:"eagle",url:"../assets/models/bald-eagle.glb",size:7.2,yaw:-.45,tilt:.45,fit:1.35,
