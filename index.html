@@ -323,10 +323,10 @@ $('#lang').onclick=()=>{L=L==='en'?'ar':'en';localStorage.setItem('eagle-lang',L
 $('#theme').onclick=()=>{const h=document.documentElement;h.classList.toggle('dark');h.classList.toggle('light')};
 render();
 </script>
-<script src="../js/three.min.js"></script>
-<script src="../js/gltfloader.min.js"></script>
-<script src="../js/model-eagle.js"></script>
-<script src="../js/glbhero.js"></script>
+<script src="js/three.min.js"></script>
+<script src="js/gltfloader.min.js"></script>
+<script src="js/model-eagle.js"></script>
+<script src="js/glbhero.js"></script>
 <script>
 (function(){const a=document.getElementById("heroEagle"),cv=document.getElementById("eagleCv");if(!window.KadyGLB)return;
 window.KadyGLB(cv,{getBoundingClientRect:()=>a.getBoundingClientRect()},{key:"eagle",url:"../assets/models/bald-eagle.glb",size:7.2,yaw:-.45,tilt:.45,fit:1.35,
