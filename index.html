@@ -12,65 +12,92 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#1e1e1e;--bg2:#181818;--card:#252526;--bd:#3c3c3c;--fg:#ccc;--mu:#9d9d9d;--hd:#fff;--ac:#007acc;--pu:#c586c0;--cy:#4ec9b0;--gr:#6a9955;--glow:.5}
-.light{--bg:#f3f3f3;--bg2:#fff;--card:#fff;--bd:#e0e0e0;--fg:#333;--mu:#555;--hd:#1e1e1e;--glow:.18}
-body{font-family:Cairo,sans-serif;font-weight:600;background:var(--bg);color:var(--fg);transition:background .35s,color .35s;overflow-x:hidden}
+:root{
+  --bg:#0b0f17;
+  --bg2:#0e1420;
+  --card:rgba(22,28,42,.72);
+  --bd:rgba(99,130,180,.14);
+  --fg:#c8d0e0;
+  --mu:#8b97ad;
+  --hd:#f4f7ff;
+  --ac:#3b82f6;
+  --pu:#a78bfa;
+  --cy:#22d3ee;
+  --gr:#34d399;
+  --glow:.32;
+}
+.light{
+  --bg:#f4f6fb;
+  --bg2:#ffffff;
+  --card:rgba(255,255,255,.88);
+  --bd:rgba(30,50,90,.1);
+  --fg:#2a3348;
+  --mu:#5a6780;
+  --hd:#0f172a;
+  --glow:.12;
+}
+html,body{max-width:100%;overflow-x:hidden}
+body{font-family:Cairo,sans-serif;font-weight:600;background:var(--bg);color:var(--fg);transition:background .4s,color .4s}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:
+  radial-gradient(ellipse 80% 50% at 50% -10%,rgba(59,130,246,.13),transparent 55%),
+  radial-gradient(ellipse 50% 40% at 90% 20%,rgba(167,139,250,.07),transparent 50%),
+  radial-gradient(ellipse 40% 30% at 10% 60%,rgba(34,211,238,.05),transparent 50%)}
 .text-heading{color:var(--hd)}.text-body{color:var(--mu)}
-.glass{background:var(--card);border:1px solid var(--bd);transition:border-color .3s,box-shadow .3s}
-.glass:hover{border-color:var(--ac);box-shadow:0 18px 44px -14px rgba(0,122,204,.3)}
-.nav{background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(18px);border-bottom:1px solid var(--bd)}
-.grad{background:linear-gradient(120deg,#007acc,#c586c0,#4ec9b0,#007acc);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:flow 7s linear infinite}
+.glass{background:var(--card);border:1px solid var(--bd);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);transition:border-color .35s,box-shadow .35s,transform .35s}
+.glass:hover{border-color:rgba(59,130,246,.38);box-shadow:0 20px 50px -18px rgba(59,130,246,.22)}
+.nav{background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border-bottom:1px solid var(--bd)}
+.grad{background:linear-gradient(120deg,#3b82f6,#a78bfa,#22d3ee,#3b82f6);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:flow 8s linear infinite}
 @keyframes flow{to{background-position:300% 0}}
-#bg{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:var(--glow)}
-#eagleCv{position:fixed;inset:0;width:100vw;height:100vh;z-index:1;pointer-events:none}
-#cursor{position:fixed;width:420px;height:420px;border-radius:50%;pointer-events:none;z-index:1;background:radial-gradient(circle,rgba(0,122,204,.16),transparent 65%);transform:translate(-50%,-50%);transition:opacity .3s}
-main,header,footer{position:relative;z-index:2}
-/* reveal variants */
-.rv{opacity:0;transition:all .9s cubic-bezier(.16,1,.3,1)}
-.rv.up{transform:translateY(50px)}.rv.lf{transform:translateX(-70px) rotateY(12deg)}.rv.rt{transform:translateX(70px) rotateY(-12deg)}.rv.zm{transform:scale(.88)}
-[dir=rtl] .rv.lf{transform:translateX(70px) rotateY(-12deg)}[dir=rtl] .rv.rt{transform:translateX(-70px) rotateY(12deg)}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:var(--glow)}
+#eagleCv{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+#cursor{position:fixed;width:380px;height:380px;border-radius:50%;pointer-events:none;z-index:1;background:radial-gradient(circle,rgba(59,130,246,.11),transparent 68%);transform:translate(-50%,-50%);transition:opacity .3s}
+main,header,footer{position:relative;z-index:2;max-width:100%;overflow-x:clip}
+.rv{opacity:0;transition:all .95s cubic-bezier(.16,1,.3,1)}
+.rv.up{transform:translateY(48px)}.rv.lf{transform:translateX(-40px)}.rv.rt{transform:translateX(40px)}.rv.zm{transform:scale(.92)}
+[dir=rtl] .rv.lf{transform:translateX(40px)}[dir=rtl] .rv.rt{transform:translateX(-40px)}
 .rv.on{opacity:1;transform:none}
 .persp{perspective:1400px}
-.tilt{transition:transform .25s ease-out;transform-style:preserve-3d}
-/* video frame with spinning border */
-.vframe{position:relative;border-radius:1.5rem;padding:3px;overflow:hidden}
-.vframe::before{content:"";position:absolute;inset:-60%;background:conic-gradient(from 0deg,#007acc,#c586c0,#4ec9b0,#007acc);animation:spin 6s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-.vin{position:relative;border-radius:1.35rem;overflow:hidden;background:#000;aspect-ratio:16/9}
+.tilt{transition:transform .3s cubic-bezier(.16,1,.3,1);transform-style:preserve-3d}
+.vframe{position:relative;border-radius:1.4rem;padding:2px;overflow:hidden;background:linear-gradient(135deg,rgba(59,130,246,.55),rgba(167,139,250,.4),rgba(34,211,238,.45))}
+.vframe::before{content:none}
+.vin{position:relative;border-radius:1.3rem;overflow:hidden;background:#000;aspect-ratio:16/9}
 .vin iframe,.vin video{width:100%;height:100%;border:0;display:block}
-.float{animation:fl 6s ease-in-out infinite}
-@keyframes fl{50%{transform:translateY(-14px)}}
-.shot{position:relative;overflow:hidden;border-radius:.9rem;background:linear-gradient(135deg,#2d2d2d,#1e1e1e);cursor:zoom-in;aspect-ratio:16/10}
-.shot img{width:100%;height:100%;object-fit:cover;transition:transform .7s}
-.shot:hover img{transform:scale(1.08)}
-.shot::after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 40%,rgba(255,255,255,.18) 50%,transparent 60%);transform:translateX(-120%);transition:transform .8s}
+.float{animation:fl 7s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-12px)}}
+.shot{position:relative;overflow:hidden;border-radius:1rem;background:linear-gradient(145deg,#161c2a,#0e1420);cursor:zoom-in;aspect-ratio:16/10;border:1px solid var(--bd)}
+.shot img{width:100%;height:100%;object-fit:cover;transition:transform .75s cubic-bezier(.16,1,.3,1)}
+.shot:hover img{transform:scale(1.06)}
+.shot::after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 38%,rgba(255,255,255,.1) 50%,transparent 62%);transform:translateX(-120%);transition:transform .9s}
 .shot:hover::after{transform:translateX(120%)}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:.85rem}
 @media(max-width:640px){.grid2{grid-template-columns:1fr}}
-.marq{display:flex;gap:.75rem;width:max-content;animation:mq 30s linear infinite}
+.marq-wrap{overflow:hidden;width:100%;max-width:100%}
+.marq{display:flex;gap:.75rem;width:max-content;animation:mq 32s linear infinite;will-change:transform}
 @keyframes mq{to{transform:translateX(-50%)}}
 [dir=rtl] .marq{animation-direction:reverse}
-.story{border-inline-start:3px solid var(--c);background:linear-gradient(90deg,color-mix(in srgb,var(--c) 10%,transparent),transparent)}
-.tl::before{content:"";position:absolute;inset-block:0;inset-inline-start:50%;width:2px;background:linear-gradient(var(--ac),var(--pu),var(--cy))}
-.modal{position:fixed;inset:0;z-index:70;display:flex;align-items:center;justify-content:center;padding:1rem;background:rgba(10,10,10,.8);backdrop-filter:blur(12px);opacity:0;visibility:hidden;transition:.3s}
+.story{border-inline-start:3px solid var(--c);background:linear-gradient(90deg,color-mix(in srgb,var(--c) 9%,transparent),transparent);border-radius:0 .9rem .9rem 0}
+.tl{overflow:hidden}
+.tl::before{content:"";position:absolute;inset-block:0;inset-inline-start:50%;width:2px;background:linear-gradient(var(--ac),var(--pu),var(--cy));opacity:.7}
+.modal{position:fixed;inset:0;z-index:70;display:flex;align-items:center;justify-content:center;padding:1rem;background:rgba(6,10,18,.82);backdrop-filter:blur(14px);opacity:0;visibility:hidden;transition:.3s}
 .modal.on{opacity:1;visibility:visible}
-.modal>div{transform:scale(.92) translateY(20px);transition:.4s cubic-bezier(.16,1,.3,1)}
+.modal>div{transform:scale(.93) translateY(18px);transition:.45s cubic-bezier(.16,1,.3,1);max-width:calc(100% - 1.5rem)}
 .modal.on>div{transform:none}
-.bub{opacity:0;transform:translateY(14px) scale(.96);animation:bub .5s forwards}
+.bub{opacity:0;transform:translateY(12px) scale(.97);animation:bub .5s forwards}
 @keyframes bub{to{opacity:1;transform:none}}
 .caret::after{content:"▍";animation:bl 1s steps(2) infinite;color:var(--ac)}
 @keyframes bl{50%{opacity:0}}
-#prog{position:fixed;top:0;inset-inline-start:0;height:3px;z-index:80;background:linear-gradient(90deg,#007acc,#c586c0,#4ec9b0);width:0}
-.btn{transition:transform .3s,box-shadow .3s}.btn:hover{transform:translateY(-3px) scale(1.03)}
+#prog{position:fixed;top:0;inset-inline-start:0;height:2.5px;z-index:80;background:linear-gradient(90deg,#3b82f6,#a78bfa,#22d3ee);width:0;box-shadow:0 0 12px rgba(59,130,246,.5)}
+.btn{transition:transform .3s,box-shadow .3s,filter .3s}.btn:hover{transform:translateY(-3px) scale(1.02);filter:brightness(1.08)}
 [dir=rtl] .fa-chevron-left,[dir=rtl] .fa-arrow-right{transform:scaleX(-1)}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
-
-.vin wistia-player {
-    display: block;
-    width: 100%;
-    height: 100%;
+@media(max-width:768px){
+  #cursor{display:none}
+  .rv.lf,.rv.rt,[dir=rtl] .rv.lf,[dir=rtl] .rv.rt{transform:translateY(32px)}
+  .tl::before{inset-inline-start:14px}
+  section,header,footer,.max-w-7xl,.max-w-6xl,.max-w-5xl{max-width:100%}
+  #stats{justify-content:center}
 }
-
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+.vin wistia-player{display:block;width:100%;height:100%}
 </style>
 </head>
 <body class="antialiased">
@@ -79,7 +106,7 @@ main,header,footer{position:relative;z-index:2}
 <header class="sticky top-0 z-50 nav">
  <div class="max-w-7xl mx-auto px-5 h-[68px] flex items-center justify-between">
   <div class="flex items-center gap-4">
-   <a href="https://progkady.github.io/Kadysoft/" class="text-[12px] text-body hover:text-[#007acc] transition flex items-center gap-1.5" title="Back to Kadysoft"><i class="fa-solid fa-arrow-left"></i> Kadysoft</a>
+   <a href="https://progkady.github.io/Kadysoft/" class="text-[12px] text-body hover:text-[#3b82f6] transition flex items-center gap-1.5" title="Back to Kadysoft"><i class="fa-solid fa-arrow-left"></i> Kadysoft</a>
    <a href="#hero" class="flex items-center gap-3">
     <img src="eagle.png" alt="Eagle" class="w-10 h-10 rounded-xl float" style="object-fit:cover;background:#1e1e1e;border:1px solid #3c3c3c">
     <div class="leading-none"><div class="text-lg font-extrabold text-heading">Eagle <span class="grad">IDE</span></div><div class="text-[10px] text-body mt-0.5" data-i="by"></div></div>
@@ -89,7 +116,7 @@ main,header,footer{position:relative;z-index:2}
   <div class="flex items-center gap-2">
    <button id="lang" class="w-9 h-9 rounded-lg glass text-body" title="Language"><i class="fa-solid fa-globe"></i></button>
    <button id="theme" class="w-9 h-9 rounded-lg glass text-body" title="Theme"><i class="fa-solid fa-circle-half-stroke"></i></button>
-   <a href="https://github.com/ProgKady/EagleIDE/releases" target="_blank" rel="noopener" class="btn px-4 py-2 rounded-lg text-white text-[13px] font-bold" style="background:#007acc"><i class="fa-solid fa-download text-xs"></i> <span data-i="get"></span></a>
+   <a href="https://github.com/ProgKady/EagleIDE/releases" target="_blank" rel="noopener" class="btn px-4 py-2 rounded-lg text-white text-[13px] font-bold" style="background:#3b82f6"><i class="fa-solid fa-download text-xs"></i> <span data-i="get"></span></a>
   </div>
  </div>
 </header>
@@ -98,14 +125,14 @@ main,header,footer{position:relative;z-index:2}
 <!-- HERO -->
 <section id="hero" class="pt-6 sm:pt-10 pb-10 px-5 max-w-6xl mx-auto text-center">
  <div id="heroEagle" class="mx-auto" style="height:min(52vh,460px);max-width:760px" aria-hidden="true"></div>
- <div class="rv up inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass text-[11px] font-bold mb-6" style="color:#007acc"><span class="w-2 h-2 rounded-full bg-green-500 animate-ping"></span><span data-i="badge"></span></div>
+ <div class="rv up inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass text-[11px] font-bold mb-6" style="color:#3b82f6"><span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span><span data-i="badge"></span></div>
  <h1 class="rv up text-3xl sm:text-5xl lg:text-6xl font-black leading-[1.2] text-heading mb-5"><span data-i="h1"></span><br><span class="grad" data-i="h2"></span></h1>
  <p class="rv up text-[15px] sm:text-lg text-body max-w-3xl mx-auto leading-relaxed mb-9" data-i="desc"></p>
  <div class="rv zm persp max-w-5xl mx-auto">
-  <div class="tilt vframe shadow-2xl" style="box-shadow:0 30px 90px -20px rgba(0,122,204,.5)"><div class="vin" id="heroVideo"></div></div>
+  <div class="tilt vframe shadow-2xl" style="box-shadow:0 30px 90px -20px rgba(59,130,246,.4)"><div class="vin" id="heroVideo"></div></div>
  </div>
- <div class="rv up flex flex-wrap justify-center gap-4 mt-10" id="stats"></div>
- <div class="rv up mt-9 overflow-hidden"><div class="marq text-[12px] font-mono" id="marq"></div></div>
+ <div class="rv up flex flex-wrap justify-center gap-3 sm:gap-4 mt-10 w-full max-w-full" id="stats"></div>
+ <div class="rv up mt-9 marq-wrap"><div class="marq text-[12px] font-mono" id="marq"></div></div>
 </section>
 
 <div id="mods"></div>
@@ -119,16 +146,16 @@ main,header,footer{position:relative;z-index:2}
 <!-- CTA -->
 <section id="download" class="py-20 px-5 max-w-5xl mx-auto text-center">
  <div class="rv zm glass rounded-3xl p-8 sm:p-14 relative overflow-hidden">
-  <div class="absolute -top-20 -right-20 w-64 h-64 rounded-full blur-3xl" style="background:rgba(0,122,204,.2)"></div>
+  <div class="absolute -top-20 -right-20 w-64 h-64 rounded-full blur-3xl" style="background:rgba(59,130,246,.18)"></div>
   <div class="absolute -bottom-16 -left-16 w-48 h-48 rounded-full blur-3xl" style="background:rgba(197,134,192,.18)"></div>
   <div class="relative space-y-5">
    <h2 class="text-3xl sm:text-5xl font-black text-heading" data-i="ct"></h2>
    <p class="text-body max-w-xl mx-auto" data-i="cd"></p>
    <div class="pt-3 flex flex-wrap justify-center gap-3 text-[14px] font-bold">
-    <a href="https://github.com/ProgKady/EagleIDE/releases" target="_blank" rel="noopener" class="btn px-7 py-3.5 rounded-xl text-white" style="background:#007acc"><i class="fa-brands fa-windows"></i> <span data-i="b1"></span></a>
-    <a href="https://github.com/ProgKady/EagleIDE/releases" target="_blank" rel="noopener" class="btn px-7 py-3.5 rounded-xl" style="background:#4ec9b0;color:#1e1e1e"><i class="fa-brands fa-android"></i> <span data-i="b2"></span></a>
-    <a href="https://github.com/ProgKady/EagleIDE/releases" target="_blank" rel="noopener" class="btn px-7 py-3.5 rounded-xl text-white" style="background:#6a9955"><i class="fa-brands fa-android"></i> <span data-i="b3"></span></a>
-    <button onclick="openM('soon')" class="btn px-7 py-3.5 rounded-xl text-white" style="background:linear-gradient(90deg,#c586c0,#007acc)"><i class="fa-solid fa-robot"></i> <span data-i="b4"></span></button>
+    <a href="https://github.com/ProgKady/EagleIDE/releases" target="_blank" rel="noopener" class="btn px-7 py-3.5 rounded-xl text-white" style="background:#3b82f6"><i class="fa-brands fa-windows"></i> <span data-i="b1"></span></a>
+    <a href="https://github.com/ProgKady/EagleIDE/releases" target="_blank" rel="noopener" class="btn px-7 py-3.5 rounded-xl text-white" style="background:#22d3ee;color:#0b0f17"><i class="fa-brands fa-android"></i> <span data-i="b2"></span></a>
+    <a href="https://github.com/ProgKady/EagleIDE/releases" target="_blank" rel="noopener" class="btn px-7 py-3.5 rounded-xl text-white" style="background:#34d399;color:#0b0f17"><i class="fa-brands fa-android"></i> <span data-i="b3"></span></a>
+    <button onclick="openM('soon')" class="btn px-7 py-3.5 rounded-xl text-white" style="background:linear-gradient(90deg,#a78bfa,#3b82f6)"><i class="fa-solid fa-robot"></i> <span data-i="b4"></span></button>
    </div>
   </div>
  </div>
@@ -151,7 +178,7 @@ main,header,footer{position:relative;z-index:2}
 
 <!-- Chat/story dialog -->
 <div id="chat" class="modal" onclick="closeM('chat')"><div class="glass rounded-2xl max-w-lg w-full overflow-hidden" onclick="event.stopPropagation()">
- <div class="h-1.5" style="background:linear-gradient(90deg,#007acc,#c586c0,#4ec9b0)"></div>
+ <div class="h-1.5" style="background:linear-gradient(90deg,#3b82f6,#a78bfa,#22d3ee)"></div>
  <div class="flex items-center justify-between px-5 py-3 border-b" style="border-color:var(--bd)"><span id="chT" class="font-extrabold text-heading text-sm"></span><button onclick="closeM('chat')" class="w-8 h-8 rounded-lg glass"><i class="fa-solid fa-xmark text-xs"></i></button></div>
  <div id="chB" class="p-5 space-y-3 max-h-[60vh] overflow-y-auto"></div></div></div>
 
@@ -160,8 +187,8 @@ main,header,footer{position:relative;z-index:2}
 
 <!-- Coming soon -->
 <div id="soon" class="modal" onclick="closeM('soon')"><div class="glass rounded-2xl max-w-md w-full overflow-hidden text-center" onclick="event.stopPropagation()">
- <div class="h-1.5" style="background:linear-gradient(90deg,#007acc,#c586c0,#4ec9b0)"></div>
- <div class="p-8"><div class="mx-auto w-16 h-16 rounded-2xl flex items-center justify-center mb-5 float" style="background:rgba(0,122,204,.12);border:1px solid rgba(0,122,204,.3)"><i class="fa-solid fa-robot text-2xl" style="color:#007acc"></i></div>
+ <div class="h-1.5" style="background:linear-gradient(90deg,#3b82f6,#a78bfa,#22d3ee)"></div>
+ <div class="p-8"><div class="mx-auto w-16 h-16 rounded-2xl flex items-center justify-center mb-5 float" style="background:rgba(59,130,246,.12);border:1px solid rgba(59,130,246,.3)"><i class="fa-solid fa-robot text-2xl" style="color:#3b82f6"></i></div>
  <h3 class="text-xl font-extrabold text-heading mb-2" data-i="sT"></h3><p class="text-body text-[14px] leading-relaxed mb-6" data-i="sD"></p>
  <a href="https://github.com/ProgKady/EagleIDE/releases" target="_blank" rel="noopener" class="btn inline-flex px-5 py-3 rounded-xl glass text-heading text-[13px] gap-2"><i class="fa-brands fa-github"></i><span data-i="sB"></span></a></div></div></div>
 
@@ -170,16 +197,16 @@ main,header,footer{position:relative;z-index:2}
 const WISTIA_MEDIA_ID = "l93zpomgen";
 
 const MODS=[
- {id:'editor',c:'#007acc',ic:'fa-code',imgs:['5.png','6.png']},
- {id:'ai',c:'#c586c0',ic:'fa-robot',imgs:['7.png','8.png','9.png','10.png'],flip:1},
- {id:'visual',c:'#4ec9b0',ic:'fa-cubes',imgs:['1.png','2.png']},
- {id:'arduino',c:'#6a9955',ic:'fa-microchip',imgs:['3.png','4.png'],flip:1}
+ {id:'editor',c:'#3b82f6',ic:'fa-code',imgs:['5.png','6.png']},
+ {id:'ai',c:'#a78bfa',ic:'fa-robot',imgs:['7.png','8.png','9.png','10.png'],flip:1},
+ {id:'visual',c:'#22d3ee',ic:'fa-cubes',imgs:['1.png','2.png']},
+ {id:'arduino',c:'#34d399',ic:'fa-microchip',imgs:['3.png','4.png'],flip:1}
 ];
 const T={
 en:{ui:{by:"By Kadysoft",get:"Get Eagle IDE",badge:"Version (OMAR) 3.4.2 — Full Hardware & Software Convergence",h1:"The Next-Generation IDE Powered by",h2:"Self-Healing AI & Physics Simulation",
 desc:"Eagle IDE is a complete unified workspace engineered for serious developers and hardware innovators. It combines a blazing-fast polyglot code editor, an autonomous AI project orchestrator, a professional visual web & 3D builder, and a real physics-based Arduino simulator — all inside one clean, high-performance desktop environment. Stop jumping between tools. Build software and hardware systems in a single focused flow.",
 nav:["Overview","Editor","AI Agent","Visual Builder","Arduino","Our Story"],
-stats:[["fa-code","#569cd6",30,"+ Languages","Java, Python, C++, Rust…"],["fa-cubes","#4ec9b0",0,"Visual Builder","Drag & Drop 2D/3D"],["fa-robot","#c586c0",0,"Eagle AI Engine","Self-healing & parallel"],["fa-microchip","#6a9955",60,"FPS Arduino Simulator","Code & simulate hardware"]],
+stats:[["fa-code","#60a5fa",30,"+ Languages","Java, Python, C++, Rust…"],["fa-cubes","#22d3ee",0,"Visual Builder","Drag & Drop 2D/3D"],["fa-robot","#a78bfa",0,"Eagle AI Engine","Self-healing & parallel"],["fa-microchip","#34d399",60,"FPS Arduino Simulator","Code & simulate hardware"]],
 watch:"Watch demo",story:"The story behind it",chat:"Behind the scenes",novid:"Add your video link in VIDEO_URL inside the code",
 jt1:"From a Small Idea to",jt2:"a Whole Universe",jd:"Eagle did not start as a big product. It grew one night, one bug and one stubborn idea at a time. This is the road.",
 ct:"Supercharge Your Workflow Today",cd:"Experience the ultimate modern environment for software development, autonomous AI orchestration, and electronic physics simulation — all in one place.",
@@ -212,7 +239,7 @@ d:[["u","The motor reaches full speed instantly. Not realistic."],["a","We need 
 ar:{ui:{by:"بواسطة كادي سوفت",get:"احصل على Eagle IDE",badge:"الإصدار (عمر) 3.4.2 — تكامل كامل بين الأجهزة والبرمجيات",h1:"بيئة التطوير من الجيل القادم مدعومة بـ",h2:"ذكاء اصطناعي ذاتي الإصلاح ومحاكاة فيزيائية",
 desc:"Eagle IDE هو مساحة عمل موحدة كاملة مصممة للمطورين الجادين ومبتكري الأجهزة. يجمع بين محرر أكواد متعدد اللغات فائق السرعة، ومنظم مشاريع ذكاء اصطناعي مستقل، وباني مرئي احترافي للويب وثلاثي الأبعاد، ومحاكي أردوينو قائم على الفيزياء الحقيقية — كل ذلك داخل بيئة سطح مكتب نظيفة وعالية الأداء. توقف عن التنقل بين الأدوات. ابنِ أنظمة البرمجيات والأجهزة في تدفق واحد مركّز.",
 nav:["نظرة عامة","المحرر","وكيل الذكاء الاصطناعي","الباني المرئي","أردوينو","حكايتنا"],
-stats:[["fa-code","#569cd6",30,"+ لغة","جافا، بايثون، سي++، راست…"],["fa-cubes","#4ec9b0",0,"الباني المرئي","سحب وإفلات 2D/3D"],["fa-robot","#c586c0",0,"محرك Eagle AI","ذاتي الإصلاح ومتوازي"],["fa-microchip","#6a9955",60,"إطار/ث محاكي أردوينو","برمجة ومحاكاة الأجهزة"]],
+stats:[["fa-code","#60a5fa",30,"+ لغة","جافا، بايثون، سي++، راست…"],["fa-cubes","#22d3ee",0,"الباني المرئي","سحب وإفلات 2D/3D"],["fa-robot","#a78bfa",0,"محرك Eagle AI","ذاتي الإصلاح ومتوازي"],["fa-microchip","#34d399",60,"إطار/ث محاكي أردوينو","برمجة ومحاكاة الأجهزة"]],
 watch:"شاهد العرض",story:"الحكاية ورا الميزة",chat:"من ورا الكواليس",novid:"حط لينك الفيديو في VIDEO_URL داخل الكود",
 jt1:"من فكرة صغيرة إلى",jt2:"عالم كامل",jd:"إيجل ما بدأش كمنتج كبير. كبر ليلة ورا ليلة، وباج ورا باج، وفكرة عنيدة ورا فكرة. دي الحكاية.",
 ct:"عزّز سير عملك اليوم",cd:"اختبر البيئة الحديثة المثالية لتطوير البرمجيات وتنسيق الذكاء الاصطناعي المستقل ومحاكاة الفيزياء الإلكترونية — كل ذلك في مكان واحد.",
@@ -264,8 +291,8 @@ function render(){
  document.documentElement.lang=L;document.documentElement.dir=L==='ar'?'rtl':'ltr';
  $$('[data-i]').forEach(e=>e.textContent=u[e.dataset.i]);
  const ids=['hero','editor','ai','visual','arduino','journey'];
- $('#nav').innerHTML=u.nav.map((n,i)=>`<a href="#${ids[i]}" class="hover:text-[#007acc] transition">${n}</a>`).join('');
- $('#stats').innerHTML=u.stats.map(s=>`<div class="glass px-4 py-3 rounded-xl flex items-center gap-3 min-w-[170px] tilt"><i class="fa-solid ${s[0]} text-xl" style="color:${s[1]}"></i><div class="text-start"><div class="text-sm font-bold text-heading">${s[2]?`<span data-count="${s[2]}">0</span> `:''}${s[3]}</div><div class="text-[11px] text-body">${s[4]}</div></div></div>`).join('');
+ $('#nav').innerHTML=u.nav.map((n,i)=>`<a href="#${ids[i]}" class="hover:text-[#3b82f6] transition">${n}</a>`).join('');
+ $('#stats').innerHTML=u.stats.map(s=>`<div class="glass px-3 sm:px-4 py-3 rounded-xl flex items-center gap-3 min-w-0 w-full sm:w-auto sm:min-w-[160px] tilt"><i class="fa-solid ${s[0]} text-xl shrink-0" style="color:${s[1]}"></i><div class="text-start min-w-0"><div class="text-sm font-bold text-heading">${s[2]?`<span data-count="${s[2]}">0</span> `:''}${s[3]}</div><div class="text-[11px] text-body">${s[4]}</div></div></div>`).join('');
  const langs=['Java','Python','C','C++','Rust','Kotlin','Go','PHP','SQL','JavaScript','TypeScript','React','Arduino','Three.js','Tailwind'];
  $('#marq').innerHTML=[...langs,...langs].map(l=>`<span class="glass px-3 py-1.5 rounded-lg text-heading">${l}</span>`).join('');
  $('#heroVideo').innerHTML=videoHTML();
@@ -302,9 +329,9 @@ addEventListener('mousemove',e=>{const c=$('#cursor');c.style.left=e.clientX+'px
 
 /* particles */
 (function(){const cv=$('#bg'),x=cv.getContext('2d');let W,H,P=[];
- function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight;P=Array.from({length:Math.min(70,W/18)},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.4,vy:(Math.random()-.5)*.4}))}
+ function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight;P=Array.from({length:Math.min(42,W/28)},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.3,vy:(Math.random()-.5)*.3}))}
  rs();addEventListener('resize',rs);
- (function f(){x.clearRect(0,0,W,H);P.forEach((p,i)=>{p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;x.fillStyle='#007acc';x.beginPath();x.arc(p.x,p.y,1.6,0,7);x.fill();for(let j=i+1;j<P.length;j++){const q=P[j],d=Math.hypot(p.x-q.x,p.y-q.y);if(d<130){x.strokeStyle=`rgba(197,134,192,${1-d/130})`;x.lineWidth=.6;x.beginPath();x.moveTo(p.x,p.y);x.lineTo(q.x,q.y);x.stroke()}}});requestAnimationFrame(f)})()})();
+ (function f(){x.clearRect(0,0,W,H);P.forEach((p,i)=>{p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;x.fillStyle='#3b82f6';x.beginPath();x.arc(p.x,p.y,1.4,0,7);x.fill();for(let j=i+1;j<P.length;j++){const q=P[j],d=Math.hypot(p.x-q.x,p.y-q.y);if(d<120){x.strokeStyle=`rgba(167,139,250,${(1-d/120)*.55})`;x.lineWidth=.5;x.beginPath();x.moveTo(p.x,p.y);x.lineTo(q.x,q.y);x.stroke()}}});requestAnimationFrame(f)})()})();
 
 /* modals */
 function openM(id){$('#'+id).classList.add('on');document.body.style.overflow='hidden'}
