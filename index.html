@@ -200,7 +200,7 @@ p2:"Work the way that feels natural: place components on the canvas and generate
 s:"It started with a blinking LED. Then a motor that spun instantly, which felt wrong. We went back to the physics, back-EMF, inertia, heat, until the motor took its time to spin up just like the real one.",
 d:[["u","The motor reaches full speed instantly. Not realistic."],["a","We need MNA and back-EMF. Real motors have inertia."],["u","Now it spins up slowly and the oscilloscope shows the dip. Beautiful. ⚡"],["a","Paste any Arduino code and the circuit builds itself. Hardware without burning a single chip."]]}
 ],chT:"Behind the scenes"},
-ar:{ui:{by:"بواسطة كادي سوفت",get:"احصل على Eagle IDE",badge:"الإصدار (عمر) 2.1.0 — تكامل كامل بين الأجهزة والبرمجيات",h1:"بيئة التطوير من الجيل القادم مدعومة بـ",h2:"ذكاء اصطناعي ذاتي الإصلاح ومحاكاة فيزيائية",
+ar:{ui:{by:"بواسطة Kadysoft",get:"احصل على Eagle IDE",badge:"الإصدار (عمر) 3.4.2 — تكامل كامل بين الأجهزة والبرمجيات",h1:"بيئة التطوير من الجيل القادم مدعومة بـ",h2:"ذكاء اصطناعي ذاتي الإصلاح ومحاكاة فيزيائية",
 desc:"Eagle IDE هو مساحة عمل موحدة كاملة مصممة للمطورين الجادين ومبتكري الأجهزة. يجمع بين محرر أكواد متعدد اللغات فائق السرعة، ومنظم مشاريع ذكاء اصطناعي مستقل، وباني مرئي احترافي للويب وثلاثي الأبعاد، ومحاكي أردوينو قائم على الفيزياء الحقيقية — كل ذلك داخل بيئة سطح مكتب نظيفة وعالية الأداء. توقف عن التنقل بين الأدوات. ابنِ أنظمة البرمجيات والأجهزة في تدفق واحد مركّز.",
 nav:["نظرة عامة","المحرر","وكيل الذكاء الاصطناعي","الباني المرئي","أردوينو","حكايتنا"],
 stats:[["fa-code","#569cd6",30,"+ لغة","جافا، بايثون، سي++، راست…"],["fa-cubes","#4ec9b0",0,"الباني المرئي","سحب وإفلات 2D/3D"],["fa-robot","#c586c0",0,"محرك Eagle AI","ذاتي الإصلاح ومتوازي"],["fa-microchip","#6a9955",60,"إطار/ث محاكي أردوينو","برمجة ومحاكاة الأجهزة"]],
@@ -308,10 +308,10 @@ $('#lang').onclick=()=>{L=L==='en'?'ar':'en';localStorage.setItem('eagle-lang',L
 $('#theme').onclick=()=>{const h=document.documentElement;h.classList.toggle('dark');h.classList.toggle('light')};
 render();
 </script>
-<script src="../js/three.min.js"></script>
-<script src="../js/gltfloader.min.js"></script>
-<script src="../js/model-eagle.js"></script>
-<script src="../js/glbhero.js"></script>
+<script src="js/three.min.js"></script>
+<script src="js/gltfloader.min.js"></script>
+<script src="js/model-eagle.js"></script>
+<script src="js/glbhero.js"></script>
 <script>
 (function(){const a=document.getElementById("heroEagle"),cv=document.getElementById("eagleCv");if(!window.KadyGLB)return;
 window.KadyGLB(cv,{getBoundingClientRect:()=>a.getBoundingClientRect()},{key:"eagle",url:"../assets/models/bald-eagle.glb",size:7.2,yaw:-.45,tilt:.45,fit:1.35,
